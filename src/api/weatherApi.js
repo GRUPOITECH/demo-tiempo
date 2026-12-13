@@ -3,8 +3,8 @@
  * Se encarga de todas las llamadas a la API y el manejo de errores
  */
 
-const API_KEY = "b279c4f564e5d66ab14b5495fb5e78f9";
-const BASE_URL = "https://api.openweathermap.org/data/2.5";
+const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://api.openweathermap.org/data/2.5";
 
 /**
  * Mapeo de códigos de clima a emojis
