@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App del Tiempo</title>
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="header">
+            <h1>🌤️ App del Tiempo</h1>
+            <p class="subtitle">Consulta el clima en cualquier lugar</p>
+        </header>
+
+        <!-- Búsqueda y localización -->
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Buscar ciudad..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="btn btn-primary">🔍 Buscar</button>
+            </div>
+            <button id="locationBtn" class="btn btn-secondary">📍 Mi Ubicación</button>
+        </section>
+
+        <!-- Clima actual -->
+        <section id="weatherContainer" class="weather-section hidden">
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h2 id="cityName" class="city-name">-</h2>
+                    <p id="weatherDate" class="weather-date">-</p>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temperature-container">
+                        <span id="temperature" class="temperature">0°</span>
+                        <span id="weatherIcon" class="weather-icon">☁️</span>
+                    </div>
+                    <p id="description" class="description">-</p>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Sensación térmica</span>
+                        <span id="feelsLike" class="detail-value">0°</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Humedad</span>
+                        <span id="humidity" class="detail-value">0%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Viento</span>
+                        <span id="windSpeed" class="detail-value">0 m/s</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Presión</span>
+                        <span id="pressure" class="detail-value">0 hPa</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Visibilidad</span>
+                        <span id="visibility" class="detail-value">0 km</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Índice UV</span>
+                        <span id="uvIndex" class="detail-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mensaje de error -->
+        <div id="errorContainer" class="error-message hidden" role="alert">
+            <span id="errorText">-</span>
+            <button id="closeErrorBtn" class="close-btn">✕</button>
+        </div>
+
+        <!-- Mensaje de carga -->
+        <div id="loadingContainer" class="loading hidden" role="status">
+            <div class="spinner"></div>
+            <p>Cargando información del tiempo...</p>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
